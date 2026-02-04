@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Renew Subscription | Lace Fi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* (Reuse the exact same CSS from add_user.html here for consistency) */
+        /* ... copy CSS from add_user.html ... */
+        
+        /* Just adding a quick style for the body so it looks good if you don't copy-paste */
+        /* --- GLOBAL STYLES --- */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); /* Deep Blue Tech Gradient */
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #333;
+        }
+
+        /* --- THE GLASS CARD --- */
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Decorative top bar */
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(90deg, #00d2ff, #3a7bd5);
+        }
+
+        h2 {
+            margin-bottom: 10px;
+            color: #1e3c72;
+            font-weight: 600;
+        }
+
+        p.subtitle {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        /* --- FORM ELEMENTS --- */
+        .form-group {
+            position: relative;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            font-size: 0.85rem;
+            color: #1e3c72;
+            font-weight: 600;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        /* Icons inside inputs */
+        .input-wrapper i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #aaa;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px 15px 12px 45px; /* Extra padding left for icon */
+            border: 2px solid #e1e1e1;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            box-sizing: border-box; /* Fixes padding issues */
+            transition: 0.3s;
+            outline: none;
+        }
+
+        input:focus, select:focus {
+            border-color: #3a7bd5;
+            box-shadow: 0 0 8px rgba(58, 123, 213, 0.2);
+        }
+
+        /* --- BUTTONS --- */
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #00d2ff, #3a7bd5);
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(58, 123, 213, 0.4);
+        }
+
+        .btn-cancel {
+            display: block;
+            margin-top: 15px;
+            color: #888;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .btn-cancel:hover {
+            color: #333;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2>Renew Subscription</h2>
+        <p style="color: #666; font-size: 0.9rem;">Update plan for <strong>{{ user.name }}</strong></p>
+
+        <form action="/update/{{ user.id }}" method="POST">
+            
+            <label style="display:block; text-align:left; font-size:0.8rem; color:#888;">Client Name</label>
+            <input type="text" name="name" value="{{ user.name }}" required>
+
+            <label style="display:block; text-align:left; font-size:0.8rem; color:#888;">New Payment Amount</label>
+            <input type="number" name="amount" value="{{ user.amount_paid }}" step="0.01" required>
+
+            <label style="display:block; text-align:left; font-size:0.8rem; color:#888;">Select Renewal Plan</label>
+            <select name="days" required>
+                <option value="" disabled selected>Choose new duration...</option>
+                <option value="1">Daily Test (1 Day)</option>
+                <option value="7">Weekly Plan (7 Days)</option>
+                <option value="30">Monthly Plan (30 Days)</option>
+                <option value="365">Annual (365 Days)</option>
+            </select>
+
+            <button type="submit" class="btn-update">
+                <i class="fas fa-sync-alt"></i> Update & Renew
+            </button>
+        </form>
+
+        <br>
+        <a href="/" style="text-decoration: none; color: #888; font-size: 0.9rem;">Cancel</a>
+    </div>
+
+</body>
+</html>

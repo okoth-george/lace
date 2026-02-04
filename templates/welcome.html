@@ -1,0 +1,15 @@
+{% extends "base.html" %} {% block content %}
+<div style="text-align: center; margin-top: 50px;">
+    <h1>Hello, {{ current_user.username }}!</h1>
+    <p>Welcome to <b>Lace Fi</b>.</p>
+    <p>Lace Fi helps you track your WiFi business, manage subscribers, and calculate your true profits automatically.</p>
+    
+    <div style="margin-top: 30px; padding: 20px; border: 1px dashed #ccc; display: inline-block;">
+        <h3>Get Started</h3>
+        <p>You haven't added any hostels yet.</p>
+        <a href="/add_hostel" class="btn-primary">
+            <i class="fas fa-plus"></i> Create Your First Hostel
+        </a>
+    </div>
+</div>
+{% endblock %}
